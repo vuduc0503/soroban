@@ -1,67 +1,46 @@
-# Stellar Escrow Hub
+# StellarPay: Cross-Border QR Wallet
 
 ## Project Title
-
-Stellar Escrow Hub
+StellarPay Cross-Border Wallet
 
 ## Project Description
-
-Stellar Escrow Hub is a decentralized escrow smart contract built on Soroban and the Stellar blockchain. The platform acts as a trusted intermediary between buyers and sellers, securely holding digital assets, tokens, or payments until both parties confirm that the transaction conditions have been fulfilled.
-
-By eliminating the need for centralized intermediaries, Stellar Escrow Hub provides a transparent, secure, and trustless environment for peer-to-peer commerce, digital goods trading, freelance services, and blockchain-based transactions.
+StellarPay is a decentralized multi-currency wallet built on the Stellar blockchain using the Soroban SDK. Designed for global travelers and cross-border commerce, the smart contract manages multiple tokenized fiat currencies (VND, USD, THB, JPY). It provides a secure on-chain environment for holding balances and executing transfers. The off-chain backend handles scanning local QR codes (e.g., VietQR, PromptPay, Alipay), fetching real-time exchange rates via Oracles, and instructing the smart contract to execute the final currency conversion and payment seamlessly.
 
 ## Project Vision
-
-The vision of Stellar Escrow Hub is to create a global decentralized marketplace infrastructure where users can exchange assets, services, and digital products with confidence. Through blockchain-powered escrow mechanisms, transactions become safer, more transparent, and accessible across borders without relying on third-party custodians.
+The vision of StellarPay is to eliminate the friction of foreign exchange fees and complex banking networks. By bridging local QR payment standards with Stellar's high-speed and low-cost blockchain infrastructure, we aim to empower users to pay like a local anywhere in the world using a single decentralized wallet.
 
 ## Key Features
-
-* **Decentralized Escrow:** Securely holds buyer funds until transaction completion.
-* **Buyer Protection:** Funds remain locked until the buyer confirms delivery.
-* **Seller Assurance:** Sellers are guaranteed payment once agreed conditions are met.
-* **Multi-Asset Support:** Compatible with Stellar-based tokens and digital assets.
-* **Dual Confirmation System:** Both buyer and seller can confirm transaction progress.
-* **On-Chain Transparency:** Transaction status and escrow records are publicly verifiable.
-* **Trustless Settlement:** Automated fund release through smart contract logic.
-* **Secure Authorization:** Every critical action requires cryptographic signature verification.
+- **Multi-Currency Vault:** Users can hold and manage various tokenized fiat currencies simultaneously.
+- **Trustless Ledger:** All deposits, balances, and payment deductions are recorded securely on-chain.
+- **Off-Chain Synergies:** Contract is designed to accept calculated conversion data from backend services handling complex QR decodings.
+- **Secure Authentication:** Every payment requires the user's cryptographic signature via Soroban's `require_auth()`.
 
 ## Usage Instructions
-
-1. **Create Escrow:** Initialize a trade between buyer and seller.
-2. **Deposit Funds:** Buyer deposits tokens into the escrow contract.
-3. **Deliver Product or Service:** Seller fulfills the transaction requirements.
-4. **Seller Confirmation:** Seller confirms delivery has been completed.
-5. **Buyer Confirmation:** Buyer confirms receipt of the product or service.
-6. **Release Funds:** Smart contract automatically releases funds to the seller.
-7. **Query Status:** Users can verify escrow status and transaction progress on-chain.
+1. **Initialize Wallet:** Users create an account and deposit tokenized funds (e.g., VND) into the contract.
+2. **Scan QR (Off-chain):** The companion mobile app scans a foreign QR code (e.g., Thai PromptPay).
+3. **Fetch Rates (Off-chain):** The backend decodes the QR, calculates the required THB amount, and fetches exchange rates via Oracle/DEX.
+4. **Execute Payment (On-chain):** The backend submits the transaction; the Soroban smart contract deducts the exact source currency amount from the user and transfers the target currency to the merchant.
+5. **Verify:** Both parties can verify the transaction settlement instantly on the Stellar explorer.
 
 ## Future Scope
-
-* **NFT Escrow Support:** Enable secure NFT trading and transfers.
-* **Dispute Resolution:** Introduce arbitrators and decentralized governance.
-* **Multi-Trade Support:** Manage multiple escrow transactions within a single contract.
-* **Marketplace Integration:** Connect with decentralized commerce platforms.
-* **Cross-Border Payments:** Support international settlements using Stellar assets.
-* **Reputation System:** Build trust scores for buyers and sellers.
-* **Platform Fee Mechanism:** Allow sustainable revenue generation for operators.
-* **Mobile and Web Dashboard:** User-friendly interfaces for transaction management.
+- **On-chain DEX Integration:** Shift the currency swapping logic entirely on-chain using Soroban-based automated market makers (AMMs).
+- **Oracle Smart Contracts:** Integrate decentralized price oracles directly into the contract to fetch rates without backend reliance.
+- **Merchant Settlement Dashboard:** Provide tools for local merchants to auto-convert received foreign tokens to their preferred stablecoins.
+- **NFC Support:** Expand payment methods beyond QR codes to physical NFC taps.
 
 ## Technology Stack
+- **Smart Contract:** Rust & Soroban SDK v25.
+- **Blockchain:** Stellar Network (Testnet).
+- **Compile Target:** `wasm32v1-none`.
+- **System Architecture:** Hybrid model (Backend handles QR parsing & Oracle rates; Soroban handles state & fund transfers).
 
-* Rust programming language.
-* Soroban SDK for smart contract development.
-* Stellar blockchain for decentralized transaction settlement.
-* Cryptographic authentication using Stellar addresses and signatures.
-* On-chain storage for secure escrow state management.
-
-## Contribution
-
-Contributions from blockchain developers, security researchers, and marketplace builders are welcome. Fork the repository, improve the smart contract, add new features, and submit pull requests to help expand the ecosystem.
+## Author
+Developed as a personal project by **Vũ Minh Đức**.
 
 ## License
-
 This project is licensed under the MIT License.
 
 ### Contract Detail
-
-ID: CDIBFDOWZUB3XS2AVYTCBR4IDWJ43KU43EQIPLXRSRT2UVDANDCKXXIO
+- **Network:** Testnet
+- **Contract ID:** CDEV7HBWPKLNNVWENFKIEECN43VKSQWF4B7XKC4ZUZIZH4IGHV5LHESU
+- **Transaction Hash:** 6f50aec152945cb7813c1d217ea6eae0b47ea0d0ce0814cb185a5f71afccad41
